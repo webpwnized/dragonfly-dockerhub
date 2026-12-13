@@ -41,7 +41,7 @@ jobs:
 
       - name: Enforce no-new-privileges
         id: blocking
-        uses: Checkmarx/kics-github-action@v2.2.1
+        uses: Checkmarx/kics-github-action@v2.2.2
         with:
           # Scan the tracked Compose file directly.
           path: .build/docker-compose.yaml
@@ -68,7 +68,7 @@ jobs:
         # Run after a blocking finding so developers also receive the
         # broader audit. Skip if validation prevented the first scan.
         if: ${{ !cancelled() && steps.blocking.outcome != 'skipped' }}
-        uses: Checkmarx/kics-github-action@v2.2.1
+        uses: Checkmarx/kics-github-action@v2.2.2
         with:
           path: .build/docker-compose.yaml
           type: DockerCompose
@@ -98,7 +98,7 @@ jobs:
       - name: Upload blocking findings
         # Upload existing findings even after a scan step fails.
         if: ${{ !cancelled() && hashFiles('kics-blocking/results.sarif') != '' }}
-        uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           sarif_file: kics-blocking/results.sarif
           category: KICS Compose Blocking
@@ -106,7 +106,7 @@ jobs:
       - name: Upload audit findings
         # A separate category lets both reports coexist on the same commit.
         if: ${{ !cancelled() && hashFiles('kics-audit/results.sarif') != '' }}
-        uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           sarif_file: kics-audit/results.sarif
           category: KICS Compose Audit
